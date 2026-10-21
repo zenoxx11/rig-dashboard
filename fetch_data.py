@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 
-ADDR = os.environ.get("BTC_ADDRESS", "").strip()
+ADDR = re.sub(r"[^A-Za-z0-9]", "", os.environ.get("BTC_ADDRESS", ""))  # กัน BOM/ขึ้นบรรทัดใหม่ที่ติดมากับ secret
 UA = {"User-Agent": "rig-dashboard/1.0 (hobby solo-mining status)"}
 HISTORY_DAYS = 7
 
