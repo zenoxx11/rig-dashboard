@@ -1,0 +1,36 @@
+{
+  "_help": "ทะเบียนเครื่อง: key = ชื่อ worker ที่ต่อท้ายที่อยู่ (เช่น nerd3) · เครื่องที่ไม่อยู่ในนี้ก็ยังโผล่เองในหน้าเว็บ (ชื่อตามที่พูลเห็น) · เพิ่มรายการที่นี่เพื่อใส่ชื่อไทย/รุ่น/ความเร็วที่คาดหวัง",
+  "kinds": {
+    "pc":       { "icon": "pc",   "name": "คอมพิวเตอร์" },
+    "esp32":    { "icon": "chip", "name": "บอร์ด ESP32" },
+    "bitaxe":   { "icon": "chip", "name": "Bitaxe" },
+    "asic":     { "icon": "asic", "name": "ASIC" },
+    "unknown":  { "icon": "chip", "name": "เครื่องใหม่" }
+  },
+  "defaults_by_pool": {
+    "nerdminers":  { "kind": "esp32" },
+    "public-pool": { "kind": "unknown" }
+  },
+  "machines": {
+    "nomi": {
+      "label": "คอมหลัก",
+      "kind": "pc",
+      "hw": "Ryzen 5 3600 · cpuminer-opt 26.1",
+      "expected_hs": 107000000,
+      "intermittent": true,
+      "note": "เปิดเป็นครั้งคราว (โหมดเบา 4 เธรด ~50 MH/s · เต็ม 12 เธรด ~107 MH/s)"
+    },
+    "nerd1": {
+      "label": "NerdMiner 1",
+      "kind": "esp32",
+      "hw": "ESP32 DevKit · NerdMiner v1.8.3",
+      "expected_hs": 355000
+    },
+    "nerd2": {
+      "label": "NerdMiner 2",
+      "kind": "esp32",
+      "hw": "ESP32 DevKit · NerdMiner v1.8.3",
+      "expected_hs": 355000
+    }
+  }
+}

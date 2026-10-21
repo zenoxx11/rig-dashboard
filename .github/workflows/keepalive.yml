@@ -1,0 +1,28 @@
+name: keepalive
+
+# repo สาธารณะที่ไม่มีกิจกรรม 60 วัน GitHub จะปิดงานตั้งเวลาให้เอง
+# งานนี้สร้างกิจกรรมเล็กๆ เดือนละครั้งเพื่อกันไม่ให้ตัวดึงข้อมูลหยุด (ยังไม่พิสูจน์ว่าได้ผลจริง — ดูป้ายเตือนข้อมูลเก่าในหน้าเว็บ)
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: empty commit
+        run: |
+          git config user.name "rig-keepalive"
+          git config user.email "rig-keepalive@users.noreply.github.com"
+          git commit --allow-empty -m "keepalive $(date -u +%F)"
+          git push
+      - name: re-enable scheduled workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable update-dashboard.yml --repo "${{ github.repository }}" || true

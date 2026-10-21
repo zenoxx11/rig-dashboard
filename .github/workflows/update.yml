@@ -1,0 +1,49 @@
+name: update-dashboard
+
+# ดึงสถานะจากพูลทุก ~5 นาที แล้วเผยแพร่เว็บใหม่ (ไม่มี commit รก repo)
+# GitHub จัดคิวงานตามเวลาเองจึงอาจช้า 10-15 นาที หน้าเว็บมีป้ายเตือนเมื่อข้อมูลเก่า
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ดึงประวัติเดิมจากเว็บที่เผยแพร่อยู่
+        run: |
+          curl -fsSL --max-time 30 "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/history.json?t=$(date +%s)" -o prev.json || echo '{}' > prev.json
+      - name: สร้างเว็บ + ดึงข้อมูลสด
+        env:
+          BTC_ADDRESS: ${{ secrets.BTC_ADDRESS }}
+        run: |
+          mkdir -p site
+          cp index.html machines.json site/
+          python3 fetch_data.py site --prev-history prev.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
